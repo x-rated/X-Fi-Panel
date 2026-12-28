@@ -1,0 +1,44 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        shell: cmd
+        run: build.cmd
+      - uses: actions/upload-artifact@v7
+        with:
+          name: XfiPanel
+          path: bin/XfiPanel.exe
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        shell: cmd
+        run: build.cmd
+      - name: Create release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Compress-Archive -Path bin\XfiPanel.exe, LICENSE, README.md -DestinationPath XfiPanel-$env:GITHUB_REF_NAME.zip
+          gh release create $env:GITHUB_REF_NAME XfiPanel-$env:GITHUB_REF_NAME.zip --title "X-Fi Panel $env:GITHUB_REF_NAME" --generate-notes
