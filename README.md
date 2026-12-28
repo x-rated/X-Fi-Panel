@@ -40,7 +40,7 @@ It works on the tested setup, but use it at your own risk. If the sound stops af
 ## Building
 
 Run `build.cmd`. It uses the C# compiler included in Windows, so nothing needs to be installed.
-The result is `bin\XfiPanel.exe`. GitHub Actions builds every push, and a tag such as `v1.0.0` creates a release.
+The result is `bin\XfiPanel.exe`. GitHub Actions builds every push, and a tag such as `v0.1.0` creates a release.
 
 ## Disclaimer
 
