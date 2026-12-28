@@ -3,6 +3,9 @@
 A small, portable, pure 64-bit control panel for the **Creative Sound Blaster X-Fi Titanium HD (SB1270)**.
 It replaces the THX TruStudio Pro page of Creative's 32-bit control panel.
 
+<img width="1044" height="1342" alt="image" src="https://github.com/user-attachments/assets/5a12a9d8-f58a-469d-a623-8f81e40d9f5a" />
+
+
 ## Features
 
 - Modes: Entertainment, Game, Audio Creation
