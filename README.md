@@ -12,14 +12,16 @@ It replaces the THX TruStudio Pro page of Creative's 32-bit control panel.
 - Output: Headphones or Speakers 2/2.1
 - Surround, Crystalizer, Speaker, Smart Volume and Dialog Plus, each with an on/off switch and a level slider
 - "All effects off" button
+- Windows 11 (WinUI 3) look: Mica, tall title bar, light and dark theme, system accent color
+- Full mouse and keyboard control (Tab, arrows, Space; the mouse wheel moves a slider)
+- Sharp on high-DPI and mixed-DPI displays
 - Single `.exe`, no installer, no background service, no WOW64 dependency
 - Does not need Creative's control panel or any Creative software besides the driver package
 
 ## Requirements
 
-- 64-bit Windows 10 or 11
+- Windows 11 26H2 or newer
 - Sound Blaster X-Fi Titanium HD with Creative's driver **6.0.300.2022** installed (Windows Update also provides it)
-- .NET Framework 4.x (part of Windows)
 
 Tested only on the SB1270 with the driver version above. Other X-Fi cards or driver versions are **not tested**.
 
@@ -40,7 +42,7 @@ It works on the tested setup, but use it at your own risk. If the sound stops af
 ## Building
 
 Run `build.cmd`. It uses the C# compiler included in Windows, so nothing needs to be installed.
-The result is `bin\XfiPanel.exe`. GitHub Actions builds every push, and a tag such as `v0.1.0` creates a release.
+The result is `bin\XfiPanel.exe`. GitHub Actions builds every push, and a tag such as `0.2.0` creates a release.
 
 ## Disclaimer
 

@@ -8,8 +8,8 @@ if not exist "%CSC%" (
     exit /b 1
 )
 if not exist bin mkdir bin
-"%CSC%" /nologo /codepage:65001 /platform:x64 /target:winexe /optimize+ ^
+"%CSC%" /nologo /codepage:65001 /platform:x64 /target:winexe /optimize+ /win32icon:res\app.ico /win32manifest:res\app.manifest ^
     /r:System.Windows.Forms.dll /r:System.Drawing.dll ^
-    /out:bin\XfiPanel.exe src\XfiPanel.cs src\AssemblyInfo.cs
+    /out:bin\XfiPanel.exe src\XfiPanel.cs src\Native.cs src\Ui.cs src\AssemblyInfo.cs
 if errorlevel 1 exit /b 1
 echo Built: %~dp0bin\XfiPanel.exe
